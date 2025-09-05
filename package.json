@@ -1,0 +1,118 @@
+{
+  "name": "vscode-git-cherrypick",
+  "displayName": "Cherry-Pick Tool",
+  "description": "Herramienta para gestión de cherry-picks",
+  "version": "1.0.0",
+  "publisher": "dev-jbm",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:gitCherryPick.open",
+    "onSCM:git",
+    "onStartupFinished",
+    "onView:cherryPick.view"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [],
+    "menus": {
+      "view/title": [
+        {
+          "command": "gitCherryPick.open",
+          "when": "view == cherryPick.view",
+          "group": "navigation@1"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "cherryPick",
+          "title": "Cherry Pick Tool",
+          "icon": "./media/cherry.svg"
+        }
+      ]
+    },
+    "views": {
+      "cherryPick": [
+        {
+          "id": "cherryPick.view",
+          "name": "Cherry Pick"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "cherryPick.view",
+        "contents": "[🡕 Abrir interfaz](command:gitCherryPick.open)",
+        "when": "true",
+        "group": "a_open_panel"
+      }
+    ],
+    "configuration": {
+      "title": "Cherry-Pick Tool",
+      "properties": {
+        "gitCherryPick.branchPrefixes": {
+          "type": "array",
+          "description": "Lista de prefijos de rama disponibles para seleccionar antes de crear la nueva rama (por ejemplo: ['cherry', 'hotfix', 'backport']).",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "hotfix/",
+            "release/"
+          ]
+        },
+        "gitCherryPick.allowEmptyCommit": {
+          "type": "boolean",
+          "description": "Si un cherry-pick queda vacío, hacer commit vacío automáticamente en lugar de saltarlo.",
+          "default": false
+        },
+        "gitCherryPick.logLimit": {
+          "type": "number",
+          "description": "Número de commits a listar en la vista.",
+          "default": 100,
+          "minimum": 1,
+          "maximum": 500
+        },
+        "gitCherryPick.includeRemoteBranches": {
+          "type": "boolean",
+          "description": "Incluir ramas remotas en el selector de ramas para listar commits.",
+          "default": true
+        },
+        "gitCherryPick.gpg.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Forzar GPG (OpenPGP) en cherry-picks/commits ejecutados."
+        },
+        "gitCherryPick.gpg.keyId": {
+          "type": "string",
+          "default": "",
+          "description": "KEYID de la llave GPG a usar (ej. 3AA5C34371567BD2). Si se deja vacío, se usa la configuración global de Git."
+        },
+        "gitCherryPick.gpg.program": {
+          "type": "string",
+          "default": "gpg",
+          "description": "Ruta o nombre del binario GPG a usar (p. ej. /usr/bin/gpg)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "tsc -p ./",
+    "watch": "tsc -w -p ./",
+    "package": "npx vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.19",
+    "typescript": "^5.4.5",
+    "vsce": "^2.15.0",
+    "@types/vscode": "1.85.0"
+  }
+}
